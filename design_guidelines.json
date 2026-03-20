@@ -1,0 +1,150 @@
+{
+  "project_name": "Camil Petrescu Heritage",
+  "design_philosophy": {
+    "identity": "E1: The Anti-AI Designer",
+    "theme": "Museum Noir / Literary Modernism",
+    "core_concept": "Ink, Time, and Bloodline",
+    "vibe": "Dramatic, Intellectual, Timeless, Romanian Cultural Heritage",
+    "visual_style": "High-contrast Typography, Cinematic Dark Mode, Paper Textures, Parallax Depth"
+  },
+  "typography": {
+    "font_family": {
+      "heading": "Playfair Display, serif",
+      "body": "Manrope, sans-serif",
+      "accent": "Courier Prime, monospace"
+    },
+    "scale": {
+      "h1": "text-5xl md:text-7xl lg:text-8xl tracking-tight leading-none font-bold",
+      "h2": "text-4xl md:text-6xl tracking-tight leading-tight font-semibold",
+      "h3": "text-2xl md:text-4xl tracking-normal font-medium",
+      "body": "text-base md:text-lg leading-relaxed text-stone-300",
+      "caption": "text-sm tracking-widest uppercase text-stone-500 font-mono"
+    },
+    "usage_rules": [
+      "Use Playfair Display for all major headings. It must look like a printed book title.",
+      "Use Manrope for all readable content (biography, timeline).",
+      "Use Courier Prime for dates, archival notes, and 'Typewriter' effects.",
+      "Headings should often overlay images or large watermarks."
+    ]
+  },
+  "colors": {
+    "palette": {
+      "background": "#0c0a09",
+      "surface": "#1c1917",
+      "surface_highlight": "#292524",
+      "text_primary": "#e7e5e4",
+      "text_secondary": "#a8a29e",
+      "accent_primary": "#be123c",
+      "accent_secondary": "#d97706",
+      "border": "#44403c"
+    },
+    "usage": {
+      "background": "Global background. Do not use pure black.",
+      "surface": "Cards, sections, and timeline nodes.",
+      "accent_primary": "Interactive states, 'Academy' badges, key links. (The 'Dried Ink' Red)",
+      "accent_secondary": "Gold highlights for 'Golden Age' or prestigious awards.",
+      "text_secondary": "Metadata, dates, and less important info."
+    },
+    "gradients": "Subtle radial gradients only for spotlight effects. No linear gradients.",
+    "theme_mode": "dark"
+  },
+  "layout_strategy": {
+    "grid_system": "Bento Grid (Mode A: Tetris)",
+    "container_width": "max-w-7xl mx-auto px-4 md:px-8",
+    "spacing": {
+      "section_gap": "py-24 md:py-32",
+      "element_gap": "gap-8 md:gap-12"
+    },
+    "z_index_hierarchy": {
+      "background_texture": -1,
+      "content": 10,
+      "sticky_nav": 50,
+      "modal": 100
+    }
+  },
+  "components": {
+    "navigation": {
+      "style": "Floating Glassmorphism",
+      "position": "Sticky top",
+      "items": ["Acasă", "Arbore Genealogic", "Biografie", "Opere", "Istoric (Fiu)", "Moștenire"],
+      "background": "bg-stone-950/80 backdrop-blur-md border-b border-white/10"
+    },
+    "hero_section": {
+      "type": "Immersive Cinematic",
+      "elements": [
+        "Full-screen dark portrait (stylized)",
+        "Massive Typography: 'CAMIL PETRESCU'",
+        "Subtext: 'Ultima noapte de dragoste, întâia noapte de război'",
+        "Scroll indicator: 'Descoperă Moștenirea'"
+      ]
+    },
+    "family_tree": {
+      "type": "Vertical Generation Flow (Custom React Component)",
+      "structure": [
+        {
+          "generation": "I. Rădăcinile (~1894)",
+          "name": "Camil Petrescu (Tatăl)",
+          "desc": "A murit înainte de nașterea scriitorului. O figură absentă, o umbră fondatoare.",
+          "visual": "Ghostly/Faded Silhouette"
+        },
+        {
+          "generation": "II. Geniul (1894-1957)",
+          "name": "Camil Petrescu",
+          "desc": "Scriitor, filozof, membru al Academiei Române. Revoluționarul romanului românesc.",
+          "visual": "Clear, Sharp Portrait (Vintage Style)"
+        },
+        {
+          "generation": "III. Continuitatea (Prezent)",
+          "name": "Camil Valeriu Petrescu",
+          "desc": "Istoric, Lector Univ. Dr. la Universitatea de Vest Timișoara. Păstrătorul memoriei.",
+          "visual": "Modern Academic Aesthetic"
+        }
+      ],
+      "interaction": "Scroll-triggered line drawing connecting the generations. Nodes light up on view."
+    },
+    "biography_timeline": {
+      "style": "The Tracing Beam",
+      "description": "A vertical line that lights up as you scroll, highlighting key years (1916 WWI, 1933 Patul lui Procust, 1947 Academy)."
+    },
+    "literary_works": {
+      "style": "3D Book Cards (Parallax)",
+      "items": ["Ultima noapte...", "Patul lui Procust", "Jocul ielelor", "Act venețian"]
+    },
+    "footer": {
+      "style": "Minimal Literary",
+      "content": "Quotes, Copyright 2026, 'Romanian Heritage Project'"
+    }
+  },
+  "assets": {
+    "image_urls": {
+      "hero_bg": "https://images.pexels.com/photos/3091193/pexels-photo-3091193.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "texture_paper": "https://images.unsplash.com/photo-1600531597946-f9b1d7b0f486?crop=entropy&cs=srgb&fm=jpg&q=85",
+      "bucharest_vintage": "https://images.unsplash.com/photo-1664807087083-6c099bc210db?crop=entropy&cs=srgb&fm=jpg&q=85",
+      "writer_portrait": "https://images.pexels.com/photos/785746/pexels-photo-785746.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "academy_hall": "https://images.pexels.com/photos/36460171/pexels-photo-36460171.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "ink_detail": "https://images.pexels.com/photos/101539/fountain-pens-fountain-pen-filler-ink-101539.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940"
+    },
+    "icons": "Lucide React (Feather, BookOpen, Scroll, PenTool, Hourglass)"
+  },
+  "motion": {
+    "libraries": ["framer-motion"],
+    "preferences": "Slow, cinematic fades. Text reveal animations (staggered). Parallax on images.",
+    "reduced_motion": "Respect system settings."
+  },
+  "instructions_to_main_agent": [
+    "You are building a 'Museum-Quality' digital experience. It must feel expensive and intellectual.",
+    "Use the provided image URLs as specific placeholders. If the image depicts a generic vintage man, caption it artistically (e.g., 'Spiritul Epocii' or 'Figura Scriitorului').",
+    "Implement the 'Family Tree' as the centerpiece. It should not be a standard organizational chart. Make it a 'Time Flow' visualization.",
+    "Ensure the language is strictly ROMANIAN.",
+    "Do not ask the user for content. Use the provided biographical data for Camil Petrescu and Camil Valeriu Petrescu.",
+    "For the 'Son' section, emphasize his role as a historian at UVT (West University Timisoara).",
+    "Use 'sonner' for any interactive feedback (e.g., 'Citat salvat')."
+  ],
+  "universal_guidelines": [
+    "Don't make generic centered layouts.",
+    "Create depth through layered design elements with z-index hierarchy.",
+    "Use glass-morphism effects with backdrop filters.",
+    "Every interaction needs micro-animations.",
+    "Use 2-3x more spacing than feels comfortable."
+  ]
+}
