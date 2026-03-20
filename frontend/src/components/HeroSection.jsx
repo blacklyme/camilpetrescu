@@ -27,18 +27,23 @@ export default function HeroSection() {
           backgroundImage: `url('https://images.pexels.com/photos/3091193/pexels-photo-3091193.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=1080&w=1920')`,
         }}
       />
-      <div className="absolute inset-0" style={{ background: 'linear-gradient(to right, #0c0a09 50%, rgba(12,10,9,0.7) 100%)' }} />
-      <div className="absolute inset-0" style={{ backgroundColor: 'rgba(12,10,9,0.55)' }} />
+      {/* Gradient overlay - left dark to protect text, right transparent to reveal portrait */}
+      <div className="absolute inset-0" style={{ background: 'linear-gradient(to right, #0c0a09 40%, rgba(12,10,9,0.55) 100%)' }} />
+      <div className="absolute inset-0" style={{ backgroundColor: 'rgba(12,10,9,0.30)' }} />
 
-      {/* Writer portrait - right side, ghostly */}
-      <div className="absolute right-0 top-0 bottom-0 w-5/12 overflow-hidden hidden xl:block">
+      {/* Writer portrait - visible on ALL screens including mobile */}
+      <div className="absolute right-0 top-0 bottom-0 overflow-hidden" style={{ width: '60%' }}>
         <img
           src="https://upload.wikimedia.org/wikipedia/commons/c/c1/Camil_Petrescu.jpg"
           alt="Camil Petrescu"
           className="h-full w-full object-cover object-top"
-          style={{ filter: 'grayscale(100%) contrast(1.1)', opacity: 0.15 }}
+          style={{ filter: 'grayscale(100%) contrast(1.2)', opacity: 0.32 }}
         />
-        <div className="absolute inset-0" style={{ background: 'linear-gradient(to right, #0c0a09 0%, transparent 40%, #0c0a09 100%)' }} />
+        {/* Fade from left edge of portrait so text remains readable */}
+        <div className="absolute inset-0" style={{ background: 'linear-gradient(to right, #0c0a09 0%, rgba(12,10,9,0.15) 50%, rgba(12,10,9,0.4) 100%)' }} />
+        {/* Top & bottom vignette */}
+        <div className="absolute top-0 left-0 right-0 h-40" style={{ background: 'linear-gradient(to bottom, #0c0a09, transparent)' }} />
+        <div className="absolute bottom-0 left-0 right-0 h-32" style={{ background: 'linear-gradient(to top, #0c0a09, transparent)' }} />
       </div>
 
       {/* Main content */}
