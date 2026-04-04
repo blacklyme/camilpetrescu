@@ -1,5 +1,5 @@
-import { useRef } from 'react';
-import { motion, useInView } from 'framer-motion';
+import { useRef, useState } from 'react';
+import { motion, useInView, AnimatePresence } from 'framer-motion';
 import { User, BookOpen, GraduationCap } from 'lucide-react';
 
 const generations = [
@@ -255,10 +255,14 @@ function Connector({ index }) {
 export default function FamilyTree() {
   const titleRef = useRef(null);
   const isInView = useInView(titleRef, { once: true });
+  const sectionRef = useRef(null);
+  const sectionInView = useInView(sectionRef, { once: true, margin: '-100px' });
+  const [introComplete, setIntroComplete] = useState(false);
 
   return (
     <section
       id="family-tree"
+      ref={sectionRef}
       className="py-24 md:py-32 relative"
       style={{ backgroundColor: '#0c0a09' }}
       data-testid="family-tree-section"
@@ -298,15 +302,45 @@ export default function FamilyTree() {
           </p>
         </motion.div>
 
-        {/* Tree flow */}
-        <div>
+        {/* Intro video — plays once on scroll into view, then reveals cards */}
+        <AnimatePresence>
+          {sectionInView && !introComplete && (
+            <motion.div
+              key="tree-intro-video"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.6 }}
+              className="mb-12 overflow-hidden"
+              style={{ borderRadius: '2px', border: '1px solid rgba(201,169,110,0.15)' }}
+            >
+              <video
+                autoPlay
+                muted
+                playsInline
+                onEnded={() => setIntroComplete(true)}
+                className="w-full"
+                style={{ display: 'block' }}
+              >
+                <source src="/videos/petrescu-tree-intro.mp4" type="video/mp4" />
+              </video>
+            </motion.div>
+          )}
+        </AnimatePresence>
+
+        {/* Tree flow — fades in after intro completes */}
+        <motion.div
+          initial={{ opacity: 0 }}
+          animate={{ opacity: introComplete || !sectionInView ? 1 : 0 }}
+          transition={{ duration: 0.8 }}
+        >
           {generations.map((gen, index) => (
             <div key={gen.id}>
               <GenerationCard gen={gen} index={index} />
               {index < generations.length - 1 && <Connector index={index} />}
             </div>
           ))}
-        </div>
+        </motion.div>
       </div>
     </section>
   );

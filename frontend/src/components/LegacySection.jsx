@@ -119,6 +119,49 @@ export default function LegacySection() {
             </p>
           </motion.div>
 
+          {/* Animated quote card */}
+          <motion.div
+            initial={{ opacity: 0, y: 24 }}
+            animate={isInView ? { opacity: 1, y: 0 } : {}}
+            transition={{ duration: 0.8, delay: 0.2 }}
+            className="flex flex-col sm:flex-row items-center gap-8 mb-16 p-6 md:p-8"
+            style={{ border: '1px solid rgba(190,18,60,0.15)', background: 'rgba(28,25,23,0.3)' }}
+          >
+            <div
+              className="flex-shrink-0 overflow-hidden"
+              style={{
+                width: '240px',
+                border: '1px solid #292524',
+                borderRadius: '2px',
+                backgroundColor: '#0a0806',
+              }}
+            >
+              <video autoPlay loop muted playsInline className="w-full block">
+                <source src="/videos/petrescu-quote-share.mp4" type="video/mp4" />
+              </video>
+            </div>
+            <div>
+              <p
+                className="text-xs tracking-[0.3em] uppercase mb-3"
+                style={{ fontFamily: "'Courier Prime', monospace", color: '#be123c' }}
+              >
+                Citatul Zilei
+              </p>
+              <p
+                className="text-stone-300 text-lg italic leading-relaxed mb-3"
+                style={{ fontFamily: "'Playfair Display', serif" }}
+              >
+                „Câtă luciditate, câtă conștiință pură, atâta dramă."
+              </p>
+              <p
+                className="text-xs text-stone-600 tracking-widest uppercase"
+                style={{ fontFamily: "'Courier Prime', monospace" }}
+              >
+                — Teze și antiteze (1936)
+              </p>
+            </div>
+          </motion.div>
+
           {/* Quotes grid */}
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
             {quotes.map((quote, index) => (

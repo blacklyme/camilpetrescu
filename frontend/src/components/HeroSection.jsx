@@ -20,13 +20,17 @@ export default function HeroSection() {
       style={{ backgroundColor: '#0c0a09' }}
       data-testid="hero-section"
     >
-      {/* Background atmospheric image */}
-      <div
-        className="absolute inset-0 bg-cover bg-center bg-no-repeat"
-        style={{
-          backgroundImage: `url('https://images.pexels.com/photos/3091193/pexels-photo-3091193.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=1080&w=1920')`,
-        }}
-      />
+      {/* Background — pre-rendered atmospheric video loop */}
+      <video
+        autoPlay
+        loop
+        muted
+        playsInline
+        className="absolute inset-0 w-full h-full object-cover"
+        style={{ opacity: 0.85 }}
+      >
+        <source src="/videos/petrescu-hero-loop.mp4" type="video/mp4" />
+      </video>
       {/* Gradient overlay - left dark to protect text, right transparent to reveal portrait */}
       <div className="absolute inset-0" style={{ background: 'linear-gradient(to right, #0c0a09 40%, rgba(12,10,9,0.55) 100%)' }} />
       <div className="absolute inset-0" style={{ backgroundColor: 'rgba(12,10,9,0.30)' }} />
